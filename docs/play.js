@@ -46,8 +46,10 @@ function render(message = "") {
   } else {
     const state = getState(run);
     healthValue.textContent = `${run.health} / ${run.maxHealth}`;
+    healthValue.parentElement.style.setProperty("--value", run.health / run.maxHealth);
     progressLabel.textContent = state.label;
     progressValue.textContent = `${state.value} / ${state.goal}`;
+    progressValue.parentElement.style.setProperty("--value", state.value / state.goal);
     cue.textContent = state.result ? state.result === "won" ? "체험 완료" : "체험 실패" : state.cue;
     const options = state.result === "won" && nextChapter() ? [...state.options, "다음 체험"] : state.options;
     showOptions(options, state.closed);
@@ -68,8 +70,8 @@ function stopAttack() {
   timingBar.hidden = true;
 }
 
-function selectChapter(next) {
-  if (next === chapter) return;
+function selectChapter(next, fromUrl = false) {
+  if (!Object.hasOwn(chapters, next) || next === chapter) return;
   stopAttack();
   chapter = next;
   run = null;
@@ -81,7 +83,10 @@ function selectChapter(next) {
   description.textContent = chapters[chapter].description;
   art.src = `assets/encounters/${chapter}.webp`;
   render();
-  playEntry();
+  if (!fromUrl) {
+    history.replaceState(null, "", "#" + chapter);
+    playEntry();
+  }
 }
 
 function playEntry() {
@@ -186,4 +191,6 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
+selectChapter(location.hash.slice(1), true);
+window.addEventListener("hashchange", () => selectChapter(location.hash.slice(1), true));
 render();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#121110">
+  <meta name="theme-color" content="#101012">
   <title>로스트 소울 (Lost Soul) | 로그라이크 RPG</title>
   <meta name="description" content="폐허로 돌아온 기사 한스가 왕국을 무너뜨린 교단의 흔적을 쫓는다. blekii가 제작한 로그라이크 RPG 로스트 소울의 이야기와 다운로드 소식을 확인하세요.">
   <meta name="author" content="blekii">
@@ -26,6 +26,19 @@
   <meta name="twitter:image" content="https://blekii1341.github.io/Lost-soul/assets/lost-soul-share.jpg">
   <meta name="twitter:image:alt" content="불타는 왕국을 바라보는 붉은 망토의 기사">
   <link rel="icon" href="assets/favicon.png" type="image/png">
+  <script>
+    (() => {
+      try {
+        if (sessionStorage.getItem("lost-soul.blekii-intro")) return;
+      } catch {}
+      const root = document.documentElement;
+      root.dataset.intro = "loading";
+      window.setTimeout(() => {
+        delete root.dataset.intro;
+      }, 5400);
+    })();
+  </script>
+  <script src="intro.js" defer></script>
   <link rel="stylesheet" href="assets/lenis.css">
   <link rel="stylesheet" href="styles.css">
   <script src="assets/lenis.min.js" defer></script>
@@ -45,73 +58,117 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">본문 바로가기</a>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="brand" href="#home" aria-label="로스트 소울 홈">
-        <img src="assets/knight-emblem.webp" alt="" width="40" height="40">
-        <span>Lost Soul</span>
-      </a>
-      <nav class="navigation" aria-label="주 메뉴">
-        <a href="#home" aria-current="location">홈</a>
-        <a href="#story">게임소개</a>
-        <a href="play.html">체험</a>
-      </nav>
-      <a class="button button-outline header-download" href="#download">다운로드</a>
+  <div class="brand-intro" id="brand-intro" role="region" aria-label="BLEKII 시작 화면">
+    <div class="brand-intro-lockup">
+      <p class="brand brand-intro-mark">BLEK<span>II</span></p>
+      <div class="brand-intro-track" aria-hidden="true"></div>
+      <p class="brand-intro-status" role="status">사이트 불러오는 중</p>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="game-name">
-      <picture class="hero-art">
-        <source media="(max-width: 639px)" srcset="assets/knight-with-ring-mobile.webp">
-        <img src="assets/knight-with-ring.webp" alt="" width="1536" height="1024" fetchpriority="high">
-      </picture>
-      <div class="container hero-inner">
-        <h1 id="game-name">
-          <img src="assets/lost-soul-logo.webp" alt="로스트 소울 (Lost Soul)" width="1200" height="250">
-        </h1>
-        <p class="hero-tagline">무너진 왕국,<br>끝나지 않은 맹세</p>
-        <p class="hero-description">기사 한스가 왕국을 무너뜨린 교단의 흔적을 쫓는 로그라이크 RPG.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#download">게임 다운로드</a>
-          <a class="button button-outline" href="play.html">브라우저 체험</a>
-        </div>
+    <button class="brand-intro-skip" id="intro-skip" type="button">건너뛰기</button>
+  </div>
+  <div class="site-shell">
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <a class="brand" href="#home" aria-label="BLEKII · 로스트 소울 홈">BLEK<span>II</span></a>
+        <nav class="navigation" aria-label="주 메뉴">
+          <a href="#home" aria-current="location">홈</a>
+          <a href="#story">게임소개</a>
+          <a href="play.html">체험</a>
+        </nav>
+        <a class="button button-outline header-download" href="#download">게임 다운로드</a>
       </div>
-    </section>
+    </header>
 
-    <section class="story container" id="story" aria-labelledby="story-title">
-      <h2 id="story-title">한스의 귀환</h2>
-      <div class="story-grid">
-        <figure class="story-cover">
-          <img src="assets/ruined-kingdom.webp" alt="불타는 왕국을 마주한 붉은 망토의 기사 한스" width="1200" height="800" loading="lazy">
-        </figure>
+    <main id="main" tabindex="-1">
+      <section class="hero" id="home" aria-labelledby="game-name">
+        <picture class="hero-art">
+          <source media="(max-width: 639px)" srcset="assets/knight-with-ring-mobile.webp">
+          <img src="assets/knight-with-ring.webp" alt="" width="1536" height="1024" fetchpriority="high" data-intro-image>
+        </picture>
+        <div class="container hero-inner">
+          <h1 id="game-name">
+            <img src="assets/lost-soul-logo.webp" alt="로스트 소울 (Lost Soul)" width="1200" height="250" data-intro-image>
+          </h1>
+          <p class="hero-tagline">무너진 왕국,<br>끝나지 않은 맹세</p>
+          <p class="hero-description">기사 한스가 왕국을 무너뜨린 교단의 흔적을 쫓는 로그라이크 RPG.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="play.html">브라우저 체험</a>
+            <a class="button button-outline" href="#download">게임 다운로드</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="facts">
+        <dl class="container game-facts">
+          <div><dt>장르</dt><dd>로그라이크 RPG</dd></div>
+          <div><dt>플레이 캐릭터</dt><dd>한스</dd></div>
+          <div><dt>제작</dt><dd>BLEKII</dd></div>
+        </dl>
+      </div>
+
+      <section class="story container" id="story" aria-labelledby="story-title">
         <div class="story-copy">
-          <p>왕국의 명을 받은 기사 한스는 아내 레일라에게 작별을 고하고 떠났다. 2년 뒤 돌아온 그를 맞이한 건 무너진 왕국이었다.</p>
-          <p>한스는 잔해를 헤치며 레일라를 찾아 헤맸다. 마침내 그녀를 발견했을 때는 이미 숨이 끊긴 뒤였다.</p>
-          <p>그로부터 1년이 지나도록 왕국은 폐허로 남았다. 멸망의 이유를 추적하던 한스는 한 교단이 왕국을 무너뜨렸다는 사실을 알아낸다.</p>
-          <dl class="game-details">
-            <div><dt>장르</dt><dd>로그라이크 RPG</dd></div>
-            <div><dt>플레이 캐릭터</dt><dd>한스</dd></div>
-            <div><dt>제작</dt><dd>blekii</dd></div>
+          <h2 id="story-title">한스의 귀환</h2>
+          <dl class="story-timeline">
+            <div>
+              <dt>왕국의 명을 받고</dt>
+              <dd>기사 한스는 사랑하는 아내 레일라에게 작별을 고하고 떠났다.</dd>
+            </div>
+            <div>
+              <dt>2년 뒤</dt>
+              <dd>돌아온 한스를 맞이한 것은 무너진 왕국이었다. 그는 잔해를 헤치며 레일라를 찾았지만, 그녀는 이미 숨을 거둔 뒤였다.</dd>
+            </div>
+            <div>
+              <dt>그로부터 1년 뒤</dt>
+              <dd>왕국은 여전히 폐허였다. 멸망의 이유를 추적하던 한스는 한 교단이 왕국을 무너뜨렸다는 사실을 알아낸다.</dd>
+            </div>
           </dl>
         </div>
-      </div>
-    </section>
+        <figure class="story-cover">
+          <img src="assets/ruined-kingdom.webp" alt="불타는 왕국을 마주한 붉은 망토의 기사 한스" width="1200" height="800" loading="lazy" decoding="async">
+        </figure>
+      </section>
 
-    <section class="download" id="download" aria-labelledby="download-title">
-      <div class="container download-inner">
-        <div>
-          <h2 id="download-title">게임 다운로드</h2>
-          <p>설치 파일이 공개되면 GitHub Releases에서 받을 수 있습니다.</p>
+      <section class="trials" id="trials" aria-labelledby="trials-title">
+        <div class="container">
+          <div class="trials-heading">
+            <h2 id="trials-title">한스의 여정</h2>
+            <p>전투, 탐색, 보스전 중 하나를 골라 브라우저에서 바로 플레이하세요.</p>
+          </div>
+          <div class="trials-grid">
+            <ul class="trials-list">
+              <li><a href="play.html#gate" data-trial="gate"><strong>무너진 성문</strong><span>자세를 읽는 턴제 전투</span></a></li>
+              <li><a href="play.html#crypt" data-trial="crypt"><strong>잠긴 지하묘지</strong><span>흔적을 따라가는 길 찾기</span></a></li>
+              <li><a href="play.html#sanctuary" data-trial="sanctuary"><strong>잿빛 대성당</strong><span>방어 타이밍을 겨루는 보스전</span></a></li>
+            </ul>
+            <div class="trials-preview" aria-hidden="true">
+              <img data-preview="gate" src="assets/encounters/gate.webp" alt="" width="1536" height="864" loading="lazy" decoding="async">
+              <img data-preview="crypt" src="assets/encounters/crypt.webp" alt="" width="1536" height="864" loading="lazy" decoding="async">
+              <img data-preview="sanctuary" src="assets/encounters/sanctuary.webp" alt="" width="1536" height="864" loading="lazy" decoding="async">
+            </div>
+          </div>
         </div>
-        <a class="button button-primary" href="https://github.com/blekii1341/Lost-soul/releases">GitHub 배포 확인</a>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="container footer">
-    <p>© 2026 blekii</p>
-  </footer>
+      <section class="download container" id="download" aria-labelledby="download-title">
+        <div class="download-frame">
+          <img class="download-art" src="assets/armored-knight.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="download-inner">
+            <h2 id="download-title">게임 다운로드</h2>
+            <p>설치 파일이 공개되면 GitHub Releases에서 받을 수 있습니다.</p>
+            <a class="button button-primary" href="https://github.com/blekii1341/Lost-soul/releases">GitHub 배포 확인</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand footer-brand" href="#home" aria-label="BLEKII · 로스트 소울 홈">BLEK<span>II</span></a>
+        <p>© 2026 blekii</p>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
