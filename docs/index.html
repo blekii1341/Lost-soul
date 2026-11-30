@@ -28,17 +28,23 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <script>
     (() => {
-      try {
-        if (sessionStorage.getItem("lost-soul.blekii-intro")) return;
-      } catch {}
       const root = document.documentElement;
       root.dataset.intro = "loading";
-      window.setTimeout(() => {
-        delete root.dataset.intro;
-      }, 5400);
+      let watchdog;
+      function releaseIfLoadingStalls() {
+        window.clearTimeout(watchdog);
+        if (document.hidden) return;
+        watchdog = window.setTimeout(() => {
+          if (document.hidden) return;
+          delete root.dataset.intro;
+          document.removeEventListener("visibilitychange", releaseIfLoadingStalls);
+        }, 6000);
+      }
+      document.addEventListener("visibilitychange", releaseIfLoadingStalls);
+      releaseIfLoadingStalls();
     })();
   </script>
-  <script src="intro.js" defer></script>
+  <script src="intro.js?v=visible-entry" defer></script>
   <link rel="stylesheet" href="assets/lenis.css">
   <link rel="stylesheet" href="styles.css?v=blekii">
   <script src="assets/lenis.min.js" defer></script>

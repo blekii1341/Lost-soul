@@ -10,10 +10,12 @@
 
   const events = new AbortController();
   const { signal } = events;
-  const minHold = matchMedia("(prefers-reduced-motion: reduce)").matches ? 480 : 1050;
+  const minHold = 1600;
   const maxHold = 4000;
-  const started = performance.now();
+  let shownAt;
+  let ready = false;
   let readyTimer;
+  let waitLimit;
 
   function enter() {
     clearTimeout(readyTimer);
@@ -21,10 +23,6 @@
     if (signal.aborted) return;
     events.abort();
     if (root.dataset.intro !== "loading") return;
-
-    try {
-      sessionStorage.setItem("lost-soul.blekii-intro", "1");
-    } catch {}
 
     const focusWasInside = intro.contains(document.activeElement);
     root.dataset.intro = "leaving";
@@ -37,7 +35,26 @@
     });
   }
 
-  const waitLimit = window.setTimeout(enter, maxHold);
+  function enterWhenVisible() {
+    if (!document.hidden) enter();
+  }
+
+  function scheduleEntry() {
+    readyTimer = window.setTimeout(enterWhenVisible, Math.max(0, minHold - (performance.now() - shownAt)));
+  }
+
+  function watchVisibleTime() {
+    clearTimeout(readyTimer);
+    clearTimeout(waitLimit);
+    if (document.hidden) return;
+
+    shownAt = performance.now();
+    waitLimit = window.setTimeout(enterWhenVisible, maxHold);
+    if (ready) scheduleEntry();
+  }
+
+  document.addEventListener("visibilitychange", watchVisibleTime, { signal });
+  watchVisibleTime();
   intro.querySelector("#intro-skip").addEventListener("click", enter, { signal });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") enter();
@@ -53,7 +70,8 @@
     const art = Array.from(document.querySelectorAll("[data-intro-image]"), (image) => image.decode?.());
     await Promise.allSettled([...art, document.fonts?.ready]);
     if (signal.aborted) return;
+    ready = true;
     intro.style.setProperty("--intro-progress", "1");
-    readyTimer = window.setTimeout(enter, Math.max(0, minHold - (performance.now() - started)));
+    if (!document.hidden) scheduleEntry();
   });
 })();

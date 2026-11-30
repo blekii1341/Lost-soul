@@ -6,11 +6,10 @@ import { runInNewContext } from "node:vm";
 const script = readFileSync(new URL("../docs/intro.js", import.meta.url), "utf8");
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 
-function startIntro({ reduced = false, storageBlocked = false } = {}) {
+function startIntro({ hidden = false } = {}) {
   const root = { dataset: { intro: "loading" } };
   const timers = new Map();
   const progress = [];
-  const storage = new Map();
   const skip = new EventTarget();
   let mainFocused = false;
   let nextTimer = 0;
@@ -30,6 +29,7 @@ function startIntro({ reduced = false, storageBlocked = false } = {}) {
   const document = Object.assign(new EventTarget(), {
     documentElement: root,
     readyState: "loading",
+    hidden,
     querySelector: (selector) => selector === "#brand-intro" ? intro : { focus: () => { mainFocused = true; } },
     querySelectorAll: () => [{ decode: () => art }],
   });
@@ -37,17 +37,12 @@ function startIntro({ reduced = false, storageBlocked = false } = {}) {
   runInNewContext(script, {
     document, window, AbortController,
     clearTimeout: (id) => timers.delete(id),
-    matchMedia: () => ({ matches: reduced }),
     performance: { now: () => 0 },
-    sessionStorage: { setItem: (key, value) => {
-      if (storageBlocked) throw new Error("Storage blocked");
-      storage.set(key, value);
-    } },
   });
 
   const timer = (delay) => [...timers].find(([, job]) => job.delay === delay);
   return {
-    root, document, window, skip, decode, progress, storage,
+    root, document, window, skip, decode, progress,
     focused: () => mainFocused,
     timer,
     fire: (delay) => {
@@ -64,18 +59,17 @@ test("first entry waits for page load, decoded artwork and the logo hold", async
   intro.window.dispatchEvent(new Event("load"));
   await settle();
   assert.equal(intro.root.dataset.intro, "loading");
-  assert.equal(intro.timer(1050), undefined);
+  assert.equal(intro.timer(1600), undefined);
   intro.decode();
   await settle();
   assert.equal(intro.progress.at(-1), "1");
-  intro.fire(1050);
+  intro.fire(1600);
   await settle();
   assert.equal(intro.root.dataset.intro, undefined);
-  assert.equal(intro.storage.get("lost-soul.blekii-intro"), "1");
 });
 
 test("skip restores focus and cancels the loading deadline", async () => {
-  const intro = startIntro({ reduced: true });
+  const intro = startIntro();
   intro.document.activeElement = intro.skip;
   intro.skip.dispatchEvent(new Event("click"));
   await settle();
@@ -84,10 +78,33 @@ test("skip restores focus and cancels the loading deadline", async () => {
   assert.equal(intro.focused(), true);
 });
 
-test("loading times out even without storage or a completed page load", async () => {
-  const intro = startIntro({ storageBlocked: true });
+test("loading times out without a completed page load", async () => {
+  const intro = startIntro();
   intro.fire(4000);
   await settle();
   assert.equal(intro.root.dataset.intro, undefined);
-  assert.equal(intro.storage.size, 0);
+});
+
+test("a tab loaded in the background keeps its full intro until visible", async () => {
+  const intro = startIntro({ hidden: true });
+  intro.window.dispatchEvent(new Event("load"));
+  intro.decode();
+  await settle();
+  assert.equal(intro.root.dataset.intro, "loading");
+  assert.equal(intro.timer(1600), undefined);
+  assert.equal(intro.timer(4000), undefined);
+
+  intro.document.hidden = false;
+  intro.document.dispatchEvent(new Event("visibilitychange"));
+  assert(intro.timer(1600));
+  assert(intro.timer(4000));
+
+  intro.document.hidden = true;
+  intro.document.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(intro.timer(1600), undefined);
+  intro.document.hidden = false;
+  intro.document.dispatchEvent(new Event("visibilitychange"));
+  intro.fire(1600);
+  await settle();
+  assert.equal(intro.root.dataset.intro, undefined);
 });
