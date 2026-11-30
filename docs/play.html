@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <title>브라우저 체험 | 로스트 소울 (Lost Soul)</title>
+  <meta name="description" content="한스가 되어 성문에서 결투하고, 지하묘지를 탐색하고, 대성당의 파수꾼과 맞서 보세요.">
+  <link rel="canonical" href="https://blekii1341.github.io/Lost-soul/play.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="로스트 소울 | 브라우저 체험">
+  <meta property="og:description" content="한스와 함께 성문, 지하묘지, 무너진 대성당을 지나세요.">
+  <meta property="og:image" content="https://blekii1341.github.io/Lost-soul/assets/encounters/gate.webp">
+  <meta property="og:url" content="https://blekii1341.github.io/Lost-soul/play.html">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/lenis.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="play.css">
+  <script src="assets/lenis.min.js" defer></script>
+  <script src="site.js" defer></script>
+  <script type="module" src="play.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./" aria-label="로스트 소울 홈">
+        <img src="assets/knight-emblem.webp" alt="" width="40" height="40">
+        <span>Lost Soul</span>
+      </a>
+      <nav class="navigation" aria-label="주 메뉴">
+        <a href="./">홈</a>
+        <a href="./#story">게임소개</a>
+        <a href="play.html" aria-current="page">체험</a>
+      </nav>
+      <a class="button button-outline header-download" href="./#download">다운로드</a>
+    </div>
+  </header>
+
+  <main class="container experience" id="main">
+    <div class="experience-heading">
+      <div>
+        <h1>한스의 여정</h1>
+        <p>로스트 소울 브라우저 체험판</p>
+      </div>
+      <button type="button" class="button button-outline sound-toggle" id="sound" aria-pressed="false" disabled>
+        효과음 <span id="sound-state" aria-hidden="true">꺼짐</span>
+      </button>
+    </div>
+
+    <div class="chapter-picker" role="group" aria-label="체험 장면 선택">
+      <button type="button" data-chapter="gate" aria-pressed="true" disabled><strong>무너진 성문</strong><span>턴제 전투</span></button>
+      <button type="button" data-chapter="crypt" aria-pressed="false" disabled><strong>잠긴 지하묘지</strong><span>길 찾기</span></button>
+      <button type="button" data-chapter="sanctuary" aria-pressed="false" disabled><strong>잿빛 대성당</strong><span>보스전</span></button>
+    </div>
+
+    <section class="encounter" aria-labelledby="scene-title">
+      <div class="scene" id="scene" data-chapter="gate">
+        <img class="scene-art" id="scene-art" src="assets/encounters/gate.webp" alt="" width="1536" height="864" fetchpriority="high">
+        <div class="scene-effects" id="effects" aria-hidden="true"></div>
+        <div class="scene-caption">
+          <h2 id="scene-title">무너진 성문</h2>
+          <p id="scene-description">성문을 지키는 파수꾼이 한스의 앞을 가로막습니다.</p>
+        </div>
+      </div>
+
+      <div class="encounter-console">
+        <div class="encounter-instructions">
+          <dl id="stats" class="encounter-stats" hidden>
+            <div><dt id="health-label">한스의 체력</dt><dd id="health-value"></dd></div>
+            <div><dt id="progress-label"></dt><dd id="progress-value"></dd></div>
+          </dl>
+          <p id="cue">파수꾼의 자세를 보고 공격하거나 방어하세요.</p>
+          <p id="feedback" class="encounter-feedback" role="status" aria-atomic="true"></p>
+          <div id="timing" class="timing" aria-hidden="true" hidden>
+            <span class="timing-window"></span><span class="timing-marker" id="timing-marker"></span>
+          </div>
+        </div>
+        <div class="encounter-controls" id="controls" aria-label="행동 선택">
+          <button type="button" class="button button-primary" id="primary" disabled>체험 시작</button>
+          <button type="button" class="button button-outline" id="secondary" hidden></button>
+          <button type="button" class="button button-outline" id="tertiary" hidden></button>
+          <button type="button" class="button button-outline" id="utility" hidden></button>
+        </div>
+      </div>
+    </section>
+    <noscript><p>브라우저에서 JavaScript를 켜면 체험을 시작할 수 있습니다.</p></noscript>
+  </main>
+
+  <footer class="container footer play-footer">
+    <p>© 2026 blekii</p>
+  </footer>
+</body>
+</html>
