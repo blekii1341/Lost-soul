@@ -20,6 +20,11 @@ const soundButton = byId("sound");
 const soundState = byId("sound-state");
 const chapterButtons = [...document.querySelectorAll("[data-chapter][aria-pressed]")];
 const chapterOrder = Object.keys(chapters);
+const chapterArtwork = {
+  gate: "gate-helmet.webp",
+  crypt: "crypt.webp",
+  sanctuary: "sanctuary-helmet.webp",
+};
 let chapter = "gate";
 let run = null;
 let attack = null;
@@ -81,7 +86,7 @@ function selectChapter(next, fromUrl = false) {
   scene.dataset.chapter = chapter;
   title.textContent = chapters[chapter].title;
   description.textContent = chapters[chapter].description;
-  art.src = `assets/encounters/${chapter}.webp`;
+  art.src = `assets/encounters/${chapterArtwork[chapter]}`;
   render();
   if (!fromUrl) {
     history.replaceState(null, "", "#" + chapter);

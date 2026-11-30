@@ -29,3 +29,19 @@ A vast shattered cathedral nave of the ruined kingdom, a mysterious armored cult
 ## 공통 마무리
 
 Painterly semi-realistic dark medieval fantasy game concept art, like oil paint over cinematic blocking. Desaturated warm charcoal, weathered cold gray stone, warm gray sky and restrained rusty-coral details. Physically plausible surface textures, strong depth and large recognizable silhouettes. Landscape 16:9 composition, central interest remains visible on mobile, darkest in the left quarter so a white HUD can overlay. No UI, no text, no lettering, no logos, no borders, no bloom, no gore.
+
+## 한스의 투구 편집
+
+OpenAI ImageGen 기본 내장 도구로 기존 장면을 편집했다. 메인 일러스트 「황금 반지를 바라보는 기사」의 투구를 참고했다.
+
+### 무너진 성문
+
+[gate-helmet.webp](assets/encounters/gate-helmet.webp)
+
+Use case: precise-object-edit. Asset type: 16:9 Lost Soul encounter background edit. Image 1 is the sole edit target. Image 2 is a helmet-design reference only. In Image 1, edit Hans, the large bareheaded knight in the left foreground at roughly (32%, 33%), seen from behind facing the sentry on the right. Replace just his head and visible hair with a fitted enclosed weathered-steel armet, using the helmet on the knight in Image 2 as the design reference. Match the dark gunmetal material, the soft warm rim light, the shape of the smooth domed back, and the hinge detail visible on the turned right side. The helmet follows Hans's existing head angle and fits cleanly just above the unchanged red cloak and shoulder plate. Preserve the original entire frame, including exact composition, camera, perspective, landscape 16:9 dimensions, pose, knight size and placement, tattered red cloak, armor, sword, other character, background architecture, palette, dark painterly texture, and lighting. Do not copy the pose, cloak or environment from Image 2. No exposed hair, no horns, no plume, no text, no logos, no glow, no crop. The sole visible change is Hans's helmet.
+
+### 잿빛 대성당
+
+[sanctuary-helmet.webp](assets/encounters/sanctuary-helmet.webp)
+
+Use case: precise-object-edit. Asset type: 16:9 Lost Soul encounter background edit. Image 1 is the sole edit target. Image 2 is a helmet-design reference only. In Image 1, edit Hans, the small bareheaded knight at lower left at roughly (26%, 56%), seen from behind looking toward the altar. Replace just his head and visible hair with a fitted enclosed weathered-steel armet, using the helmet on the knight in Image 2 as the design reference. Match its rounded back and hinged closed visor, sized to Hans's existing head and placed just above his red cloak collar. Use a subtle warm edge reflection from the right and leave him at the original small scale. Preserve the original entire frame, including exact composition, camera, perspective, landscape 16:9 dimensions, pose, knight size and placement, tattered red cloak, armor, sword, other character, background architecture, palette, dark painterly texture, and lighting. Do not copy the pose, cloak or environment from Image 2. No exposed hair, no horns, no plume, no text, no logos, no glow, no crop. The sole visible change is Hans's helmet.
